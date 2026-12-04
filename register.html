@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#091725">
+
+  <title>Create Client Account | VANTAGE X GROUP LTD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f7f5ef;
+      color: #091725;
+    }
+
+    .register-wrapper {
+      min-height: 85vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .register-visual {
+      background:
+        linear-gradient(rgba(9,23,37,.88), rgba(9,23,37,.94)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+      color: white;
+      padding: 80px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .register-visual .eyebrow {
+      color: #c5a36a;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .register-visual h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.15;
+      margin: 22px 0;
+    }
+
+    .register-visual p {
+      color: #d8e0e8;
+      line-height: 1.9;
+      max-width: 480px;
+    }
+
+    .register-benefits {
+      margin-top: 28px;
+      line-height: 2.5;
+      color: #e6e9ed;
+      font-size: 14px;
+    }
+
+    .register-panel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 55px 25px;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 490px;
+      background: white;
+      padding: 38px;
+      border-radius: 18px;
+      border: 1px solid #e5e8ec;
+      box-shadow: 0 15px 45px rgba(9,23,37,.06);
+    }
+
+    .register-card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 31px;
+      margin-bottom: 10px;
+    }
+
+    .register-description {
+      color: #687383;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 27px;
+    }
+
+    .register-form-group {
+      margin-bottom: 17px;
+    }
+
+    .register-form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .register-form-group input,
+    .register-form-group select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce1e6;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      background: white;
+      color: #091725;
+      outline: none;
+    }
+
+    .register-form-group input:focus,
+    .register-form-group select:focus {
+      border-color: #c5a36a;
+      box-shadow: 0 0 0 3px rgba(197,163,106,.13);
+    }
+
+    .register-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 9px;
+      background: #091725;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .register-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .register-message {
+      display: none;
+      padding: 14px;
+      border-radius: 9px;
+      margin: 18px 0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .register-message.success {
+      display: block;
+      background: #edf8f0;
+      color: #205c34;
+    }
+
+    .register-message.error {
+      display: block;
+      background: #fff0ef;
+      color: #a12c25;
+    }
+
+    .register-login {
+      text-align: center;
+      margin-top: 23px;
+      font-size: 13px;
+      color: #687383;
+    }
+
+    .register-login a {
+      color: #987744;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .register-terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #687383;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .register-terms input {
+      margin-top: 3px;
+    }
+
+    @media(max-width: 850px) {
+      .register-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .register-visual {
+        padding: 65px 8%;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .register-card {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        VANTAGE X <span>GROUP LTD</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="applications.html">Applications</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="register-wrapper">
+
+    <section class="register-visual">
+      <div class="eyebrow">WELCOME TO VANTAGE X</div>
+
+      <h1>Your Journey Towards New Opportunities Begins Here.</h1>
+
+      <p>
+        Create your client account to prepare for a more organised
+        relationship with VANTAGE X GROUP LTD — Estates & Co.
+        Explore our business divisions and access client services
+        through one dedicated platform.
+      </p>
+
+      <div class="register-benefits">
+        <div>✓ One dedicated client account</div>
+        <div>✓ Application tracking</div>
+        <div>✓ Secure document management</div>
+        <div>✓ Organised client communication</div>
+      </div>
+    </section>
+
+    <section class="register-panel">
+
+      <div class="register-card">
+
+        <h2>Create Your Account</h2>
+
+        <p class="register-description">
+          Enter your details to create your VANTAGE X Client Portal account.
+        </p>
+
+        <div id="registerMessage" class="register-message"
+          role="status" aria-live="polite"></div>
+
+        <form id="registerForm">
+
+          <div class="register-form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              id="fullName"
+              required
+              autocomplete="name"
+              placeholder="Your full name"
+              maxlength="100"
+            >
+          </div>
+
+          <div class="register-form-group">
+            <label for="email">Email Address *</label>
+            <input
+              type="email"
+              id="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              maxlength="254"
+            >
+          </div>
+
+          <div class="register-form-group">
+            <label for="phone">Phone Number *</label>
+            <input
+              type="tel"
+              id="phone"
+              required
+              autocomplete="tel"
+              placeholder="+234..."
+              maxlength="25"
+            >
+          </div>
+
+          <div class="register-form-group">
+            <label for="location">Location *</label>
+            <input
+              type="text"
+              id="location"
+              required
+              autocomplete="address-level2"
+              placeholder="City and state"
+              maxlength="120"
+            >
+          </div>
+
+          <div class="register-form-group">
+            <label for="applicantType">Account Type *</label>
+            <select id="applicantType" required>
+              <option value="Individual">Individual</option>
+              <option value="Business">Business / Company</option>
+              <option value="Organisation">Organisation</option>
+              <option value="Government">Government Institution</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="register-form-group">
+            <label for="password">Create Password *</label>
+            <input
+              type="password"
+              id="password"
+              required
+              minlength="10"
+              autocomplete="new-password"
+              placeholder="At least 10 characters"
+            >
+          </div>
+
+          <div class="register-form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              required
+              minlength="10"
+              autocomplete="new-password"
+              placeholder="Enter password again"
+            >
+          </div>
+
+          <label class="register-terms">
+            <input type="checkbox" id="terms" required>
+            <span>
+              I confirm that the information provided is accurate and
+              agree to the applicable VANTAGE X privacy and account terms.
+            </span>
+          </label>
+
+          <button type="submit" class="register-submit" id="registerButton">
+            Create Client Account
+          </button>
+
+        </form>
+
+        <div class="register-login">
+          Already have an account?
+          <a href="login.html">Sign in</a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+    const registerMessage = document.getElementById("registerMessage");
+
+    function showRegisterMessage(message, type) {
+      registerMessage.textContent = message;
+      registerMessage.className = "register-message " + type;
+    }
+
+    registerForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const applicantType = document.getElementById("applicantType").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password.length < 10) {
+        showRegisterMessage(
+          "Your password must contain at least 10 characters.",
+          "error"
+        );
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showRegisterMessage("Your passwords do not match.", "error");
+        return;
+      }
+
+      if (!window.vxSupabase) {
+        showRegisterMessage(
+          "The account service is unavailable. Please try again later.",
+          "error"
+        );
+        return;
+      }
+
+      registerButton.disabled = true;
+      registerButton.textContent = "Creating your account...";
+
+      try {
+        const { data, error } = await window.vxSupabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin + "/login.html",
+            data: {
+              platform: "client",
+              full_name: fullName,
+              phone,
+              location,
+              applicant_type: applicantType
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          showRegisterMessage(
+            "Your account has been created. Your client profile is being prepared. You can now sign in.",
+            "success"
+          );
+        } else {
+          showRegisterMessage(
+            "Your registration has been received. Please check your email for the confirmation link before signing in.",
+            "success"
+          );
+        }
+
+        registerForm.reset();
+
+      } catch (error) {
+        showRegisterMessage(
+          error.message || "Registration could not be completed.",
+          "error"
+        );
+      } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Client Account";
+      }
+    });
+  </script>
+
+</body>
+  </html>
+  
