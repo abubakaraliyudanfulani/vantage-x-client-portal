@@ -8,7 +8,7 @@ const VX_SUPABASE_URL =
   "https://hwpxxbscoscumkmoqjgs.supabase.co";
 
 const VX_SUPABASE_KEY =
-  "YOUR_EXISTING_PUBLISHABLE_KEY";
+  "sb_publishable_AO9n1jSq-xCpG21VhpzWkQ_n4zNpMuv";
 
 // Initialise Supabase
 if (!window.supabase) {
