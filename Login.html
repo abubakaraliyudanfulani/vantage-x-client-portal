@@ -6,201 +6,241 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#091725">
 
-  <title>Client Login | VANTAGE X GROUP LTD</title>
+  <title>Client Sign In | VANTAGE X GROUP LTD</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
       background: #f7f5ef;
       color: #091725;
-    }
-
-    .login-layout {
-      min-height: 85vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .login-visual {
-      background:
-        linear-gradient(rgba(9,23,37,.88), rgba(9,23,37,.96)),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85")
-        center/cover;
-      color: white;
-      padding: 80px 10%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
 
-    .login-eyebrow {
-      color: #c5a36a;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .login-visual h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(38px, 5vw, 58px);
-      line-height: 1.15;
-      margin: 22px 0;
-    }
-
-    .login-visual p {
-      color: #d8e0e8;
-      line-height: 1.9;
-      max-width: 480px;
-    }
-
-    .login-panel {
+    header {
+      background: #091725;
+      padding: 22px 7%;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      padding: 55px 25px;
+      gap: 15px;
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 18px;
+    }
+
+    .logo span {
+      display: block;
+      color: #c5a36a;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .back-link {
+      color: #e8d7b5;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 55px 20px;
     }
 
     .login-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background: white;
-      padding: 38px;
       border-radius: 18px;
-      border: 1px solid #e5e8ec;
-      box-shadow: 0 15px 45px rgba(9,23,37,.06);
+      padding: 42px;
+      border: 1px solid #e8e5dd;
+      box-shadow: 0 20px 60px rgba(9,23,37,.08);
     }
 
-    .login-card h2 {
+    .eyebrow {
+      color: #a4824b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
       font-family: "Playfair Display", serif;
-      font-size: 32px;
-      margin-bottom: 10px;
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 12px;
     }
 
-    .login-description {
+    .intro {
       color: #687383;
       font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 28px;
+      line-height: 1.8;
+      margin-bottom: 30px;
     }
 
-    .login-group {
+    .field {
       margin-bottom: 20px;
     }
 
-    .login-group label {
+    label {
       display: block;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 9px;
     }
 
-    .login-group input {
+    input {
       width: 100%;
       padding: 15px;
-      border: 1px solid #dce1e6;
-      border-radius: 9px;
+      border: 1px solid #dce1e5;
+      border-radius: 8px;
       font: inherit;
       font-size: 14px;
       outline: none;
+      background: #fff;
     }
 
-    .login-group input:focus {
+    input:focus {
       border-color: #c5a36a;
       box-shadow: 0 0 0 3px rgba(197,163,106,.13);
     }
 
     .password-wrap {
-      display: flex;
-      gap: 8px;
+      position: relative;
     }
 
     .password-wrap input {
-      flex: 1;
-      min-width: 0;
+      padding-right: 75px;
     }
 
     .show-password {
-      border: 1px solid #dce1e6;
-      background: #f7f5ef;
-      border-radius: 9px;
-      padding: 0 12px;
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: #9a7945;
       cursor: pointer;
-      color: #091725;
-      font-size: 12px;
       font-weight: 700;
+      font-size: 12px;
     }
 
-    .login-submit {
+    .forgot {
+      display: block;
+      text-align: right;
+      margin-top: 10px;
+      color: #987642;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .submit-button {
       width: 100%;
       padding: 16px;
-      border: none;
-      border-radius: 9px;
+      margin-top: 12px;
       background: #091725;
+      border: 1px solid #091725;
+      border-radius: 8px;
       color: white;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: .2s;
     }
 
-    .login-submit:disabled {
+    .submit-button:hover {
+      background: #17344b;
+    }
+
+    .submit-button:disabled {
       opacity: .6;
-      cursor: not-allowed;
+      cursor: wait;
     }
 
-    .login-message {
+    .message {
       display: none;
-      padding: 14px;
-      border-radius: 9px;
+      padding: 13px;
+      border-radius: 8px;
       margin-bottom: 20px;
       font-size: 13px;
       line-height: 1.7;
     }
 
-    .login-message.error {
+    .message.error {
       display: block;
       background: #fff0ef;
       color: #a12c25;
     }
 
-    .login-message.success {
+    .message.success {
       display: block;
       background: #edf8f0;
-      color: #205c34;
+      color: #23643a;
     }
 
-    .login-links {
+    .register-prompt {
+      margin-top: 27px;
       text-align: center;
-      margin-top: 24px;
-      color: #687383;
       font-size: 13px;
-      line-height: 2;
+      color: #687383;
     }
 
-    .login-links a {
-      color: #987744;
+    .register-prompt a {
+      color: #9a7945;
       font-weight: 700;
       text-decoration: none;
     }
 
-    @media(max-width: 850px) {
-      .login-layout {
-        grid-template-columns: 1fr;
-      }
+    .security-note {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #edf0f2;
+      text-align: center;
+      color: #87919d;
+      font-size: 11px;
+      line-height: 1.8;
+    }
 
-      .login-visual {
-        padding: 65px 8%;
-      }
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #77818d;
+      font-size: 11px;
     }
 
     @media(max-width: 500px) {
       .login-card {
-        padding: 25px 20px;
+        padding: 29px 22px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      header {
+        padding: 19px 5%;
       }
     }
   </style>
@@ -208,190 +248,208 @@
 
 <body>
 
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">
-        VANTAGE X <span>GROUP LTD</span>
-      </a>
+  <header>
+    <a href="index.html" class="logo">
+      VANTAGE X
+      <span>GROUP LTD — ESTATES & CO.</span>
+    </a>
 
-      <nav class="main-nav">
-        <a href="index.html">Home</a>
-        <a href="applications.html">Applications</a>
-        <a href="register.html">Create Account</a>
-      </nav>
-    </div>
+    <a href="index.html" class="back-link">
+      ← Back to Website
+    </a>
   </header>
 
-  <main class="login-layout">
+  <main>
+    <section class="login-card">
 
-    <section class="login-visual">
-      <div class="login-eyebrow">VANTAGE X CLIENT PORTAL</div>
+      <div class="eyebrow">CLIENT PORTAL ACCESS</div>
 
       <h1>Welcome Back.</h1>
 
-      <p>
-        Sign in to access your dedicated client area, manage your
-        applications and follow the progress of your engagement
-        with VANTAGE X GROUP LTD — Estates & Co.
+      <p class="intro">
+        Sign in to your VANTAGE X client account to manage your
+        applications, monitor progress and access your client services.
       </p>
-    </section>
 
-    <section class="login-panel">
+      <div id="message" class="message" role="status" aria-live="polite"></div>
 
-      <div class="login-card">
+      <form id="loginForm">
 
-        <h2>Client Sign In</h2>
-
-        <p class="login-description">
-          Enter your registered email address and password.
-        </p>
-
-        <div
-          id="loginMessage"
-          class="login-message"
-          role="status"
-          aria-live="polite"
-        ></div>
-
-        <form id="loginForm">
-
-          <div class="login-group">
-            <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              required
-              autocomplete="email"
-              placeholder="you@example.com"
-            >
-          </div>
-
-          <div class="login-group">
-            <label for="password">Password</label>
-
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="password"
-                required
-                autocomplete="current-password"
-                placeholder="Enter your password"
-              >
-
-              <button
-                type="button"
-                class="show-password"
-                id="togglePassword"
-              >
-                Show
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            class="login-submit"
-            id="loginButton"
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your registered email"
+            autocomplete="email"
+            required
           >
-            Sign In Securely
-          </button>
-
-        </form>
-
-        <div class="login-links">
-          <p>
-            Don't have an account?
-            <a href="register.html">Create one</a>
-          </p>
-
-          <p>
-            <a href="index.html">← Return to main website</a>
-          </p>
         </div>
 
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="togglePassword"
+            >
+              Show
+            </button>
+          </div>
+
+          <a href="#" class="forgot" id="forgotPassword">
+            Forgot password?
+          </a>
+        </div>
+
+        <button type="submit" class="submit-button" id="submitButton">
+          Sign In to Your Account
+        </button>
+
+      </form>
+
+      <div class="register-prompt">
+        Don't have a client account?
+        <a href="register.html">Create an Account</a>
+      </div>
+
+      <div class="security-note">
+        Your account access is protected by Supabase authentication.<br>
+        VANTAGE X GROUP LTD — Building Value. Creating Opportunities.
       </div>
 
     </section>
-
   </main>
+
+  <footer>
+    © <span id="year"></span> VANTAGE X GROUP LTD. All rights reserved.
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
 
   <script>
-    const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
-    const loginMessage = document.getElementById("loginMessage");
+    const supabaseClient = window.vxSupabase;
 
-    function showLoginMessage(message, type) {
-      loginMessage.textContent = message;
-      loginMessage.className = "login-message " + type;
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+    const passwordInput = document.getElementById("password");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
     }
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
     document.getElementById("togglePassword")
       .addEventListener("click", function() {
-        const password = document.getElementById("password");
+        const visible = passwordInput.type === "text";
 
-        const isHidden = password.type === "password";
-
-        password.type = isHidden ? "text" : "password";
-        this.textContent = isHidden ? "Hide" : "Show";
+        passwordInput.type = visible ? "password" : "text";
+        this.textContent = visible ? "Show" : "Hide";
       });
 
     loginForm.addEventListener("submit", async function(event) {
       event.preventDefault();
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-
-      loginButton.disabled = true;
-      loginButton.textContent = "Verifying account...";
+      message.className = "message";
+      submitButton.disabled = true;
+      submitButton.textContent = "Signing In...";
 
       try {
-        const { data, error } =
-          await window.vxSupabase.auth.signInWithPassword({
-            email,
-            password
-          });
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
 
         if (error) throw error;
 
-        const user = data.user;
+        const { data: profile, error: profileError } = await supabaseClient
+          .from("vx_client_profiles")
+          .select("id")
+          .eq("id", data.user.id)
+          .maybeSingle();
 
-        const { data: profile, error: profileError } =
-          await window.vxSupabase
-            .from("vx_client_profiles")
-            .select("id")
-            .eq("id", user.id)
-            .maybeSingle();
-
-        if (profileError) throw profileError;
+        if (profileError) {
+          await supabaseClient.auth.signOut();
+          throw profileError;
+        }
 
         if (!profile) {
-          await window.vxSupabase.auth.signOut();
+          await supabaseClient.auth.signOut();
 
           throw new Error(
-            "This account does not have a Client Portal profile. Please register for the Client Portal or contact support."
+            "This account does not have a VANTAGE X client profile. Please register through the Client Portal."
           );
         }
 
-        showLoginMessage(
-          "Login successful. Opening your client area...",
-          "success"
-        );
+        showMessage("Sign in successful. Opening your dashboard...", "success");
 
-        window.location.href = "client-dashboard.html";
+        window.location.replace("client-dashboard.html");
 
       } catch (error) {
-        showLoginMessage(
+        showMessage(
           error.message || "Unable to sign in. Please try again.",
           "error"
         );
-      } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Sign In Securely";
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Sign In to Your Account";
       }
     });
+
+    document.getElementById("forgotPassword")
+      .addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+
+        if (!email) {
+          showMessage(
+            "Enter your registered email address first, then select Forgot password.",
+            "error"
+          );
+          return;
+        }
+
+        try {
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(
+            email,
+            {
+              redirectTo: window.location.origin + "/login.html"
+            }
+          );
+
+          if (error) throw error;
+
+          showMessage(
+            "If an account exists for this address, Supabase will send password recovery instructions. Check your inbox.",
+            "success"
+          );
+
+        } catch (error) {
+          showMessage(
+            error.message || "Password recovery could not be started.",
+            "error"
+          );
+        }
+      });
   </script>
 
 </body>
